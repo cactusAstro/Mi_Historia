@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="oscuro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mi historia</title>
+  <!-- Web privada: se abre con doble clic en este archivo y no usa internet. -->
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0b0b12">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='0' y2='1'%3E%3Cstop stop-color='%23ffb347'/%3E%3Cstop offset='.55' stop-color='%23ff2e88'/%3E%3Cstop offset='1' stop-color='%238a2be2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%230b0b12'/%3E%3Cpath d='M5 21a11 11 0 0 1 22 0z' fill='url(%23g)'/%3E%3Cpath d='M8 24.500h16M11 27.500h10' stroke='%23ff2e88' stroke-width='1.600' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script>
+    // Modo claro u oscuro antes de pintar nada, para que no parpadee
+    try { if (localStorage.getItem("mi_historia.tema") === "claro") document.documentElement.dataset.tema = "claro"; } catch (e) {}
+    document.documentElement.classList.add("con-js");
+  </script>
+</head>
+<body>
+
+  <a class="saltar" href="#quien-soy">Saltar al contenido</a>
+  <div class="lectura" aria-hidden="true"><span id="lectura"></span></div>
+
+  <!-- ========== Cabecera y menú (los enlaces salen de datos.js) ========== -->
+  <header class="cabecera" id="cabecera">
+    <a class="cabecera__marca" href="#portada">Mi historia</a>
+    <nav class="menu" id="menu" aria-label="Secciones"><ol class="menu__lista" id="menu-lista"></ol></nav>
+    <button class="boton-icono" id="boton-tema" type="button" aria-pressed="false" aria-label="Modo claro" title="Modo claro">
+      <svg class="icono icono--sol" aria-hidden="true"><use href="#i-sol"/></svg>
+      <svg class="icono icono--luna" aria-hidden="true"><use href="#i-luna"/></svg>
+    </button>
+    <button class="boton-icono boton-menu" id="boton-menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir el menú">
+      <svg class="icono icono--menu" aria-hidden="true"><use href="#i-menu"/></svg>
+      <svg class="icono icono--cerrar" aria-hidden="true"><use href="#i-cerrar"/></svg>
+    </button>
+  </header>
+
+  <main>
+    <!-- ========== 00 · Portada ========== -->
+    <section class="portada" id="portada" aria-label="Portada">
+      <canvas class="portada__cielo" id="lienzo-cielo" aria-hidden="true"></canvas>
+      <canvas class="portada__agua" id="lienzo-agua" aria-hidden="true"></canvas>
+      <h1 class="portada__nombre" id="nombre"></h1>
+      <div class="portada__orilla" id="orilla"></div>
+      <canvas class="portada__palmeras" id="lienzo-palmeras" aria-hidden="true"></canvas>
+    </section>
+
+    <!-- ========== 01 a 16: main.js las rellena con datos.js ========== -->
+    <section class="seccion" id="quien-soy"></section>
+    <section class="seccion" id="historia"></section>
+    <section class="seccion" id="estudios"></section>
+    <section class="seccion" id="practicas"></section>
+    <section class="seccion" id="proyectos"></section>
+    <section class="seccion seccion--gym" id="gimnasio"></section>
+    <section class="seccion" id="organizo"></section>
+    <section class="seccion" id="cosas"></section>
+    <section class="seccion" id="gustos"></section>
+    <section class="seccion seccion--cal" id="cal"></section>
+    <section class="seccion" id="gente"></section>
+
+    <section class="seccion seccion--calma" id="como-estoy">
+      <div class="seccion__cuerpo"></div>
+      <!-- Fija aquí a propósito: se ve siempre, aunque falle el JavaScript. No la quites. -->
+      <p class="caja-024 ancho">Si estás muy mal: <a href="tel:024">024</a> (gratis, 24 h) · <a href="tel:112">112</a> si es urgente</p>
+    </section>
+
+    <section class="seccion" id="palabras"></section>
+    <section class="seccion" id="logros"></section>
+    <section class="seccion seccion--camino" id="lo-que-viene"></section>
+    <section class="seccion" id="carta"></section>
+  </main>
+
+  <!-- ========== Pie ========== -->
+  <footer class="pie" id="pie"></footer>
+
+  <noscript><p class="sin-js">Esta web se rellena con JavaScript. Actívalo en el navegador para verla entera.</p></noscript>
+
+  <!-- ========== Visor de fotos ========== -->
+  <dialog class="visor" id="visor" aria-label="Foto ampliada">
+    <button class="boton-icono visor__cerrar" type="button" aria-label="Cerrar la foto"><svg class="icono" aria-hidden="true"><use href="#i-cerrar"/></svg></button>
+    <figure class="visor__marco"><img class="visor__foto" alt=""><figcaption class="visor__pie"></figcaption></figure>
+  </dialog>
+
+  <!-- ========== Iconos dibujados a mano (SVG) ========== -->
+  <svg class="almacen" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- Interfaz · 24×24 -->
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+      <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+      <symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600l1.500 1.500M16.900 16.900l1.500 1.500M18.400 5.600l-1.500 1.500M7.100 16.900l-1.500 1.500"/></symbol>
+      <symbol id="i-luna" viewBox="0 0 24 24"><path d="M20 14.500A8.200 8.200 0 0 1 9.500 4a8.200 8.200 0 1 0 10.500 10.500z"/></symbol>
+      <symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-buscar" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></symbol>
+      <symbol id="i-hecho" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol>
+
+      <!-- Prácticas y proyectos · 24×24 -->
+      <symbol id="i-impresora" viewBox="0 0 24 24"><path d="M7 9V4h10v5M7 17H4v-6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v6h-3M7 14h10v6H7zM17 12h.010"/></symbol>
+      <symbol id="i-base" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.800"/><path d="M5 6v6c0 1.500 3.100 2.800 7 2.800s7-1.300 7-2.800V6M5 12v6c0 1.500 3.100 2.800 7 2.800s7-1.300 7-2.800v-6"/></symbol>
+      <symbol id="i-pulso" viewBox="0 0 24 24"><path d="M3 12h4l2.500-7 5 14 2.500-7h4"/></symbol>
+      <symbol id="i-inventario" viewBox="0 0 24 24"><path d="M9 4h6v3H9zM9 5.500H6.500A1.500 1.500 0 0 0 5 7v12a1.500 1.500 0 0 0 1.500 1.500h11A1.500 1.500 0 0 0 19 19V7a1.500 1.500 0 0 0-1.500-1.500H15M8.500 12l1.200 1.200 2-2.200M8.500 16.500l1.200 1.200 2-2.200M14 12.500h2M14 17h2"/></symbol>
+      <symbol id="i-barra" viewBox="0 0 24 24"><path d="M2 12h2.500M19.500 12H22M8.500 12h7M4.500 8.500v7M7 6v12M8.500 6v12M15.500 6v12M17 6v12M19.500 8.500v7"/></symbol>
+      <symbol id="i-movil" viewBox="0 0 24 24"><rect x="7" y="2.500" width="10" height="19" rx="2.500"/><path d="M10.800 5h2.400"/></symbol>
+      <symbol id="i-subida" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M7.500 15.500l4-4.500 3 2.500L20 7M20 7h-3.500M20 7v3.500"/></symbol>
+      <symbol id="i-red" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></symbol>
+      <symbol id="i-corazon" viewBox="0 0 24 24"><path d="M12 20S4 15 4 9.200A4.200 4.200 0 0 1 12 7a4.200 4.200 0 0 1 8 2.200C20 15 12 20 12 20z"/></symbol>
+      <symbol id="i-tienda" viewBox="0 0 24 24"><path d="M4 9l1.500-5h13L20 9M4 9a2.700 2.700 0 0 0 5.300 0 2.700 2.700 0 0 0 5.400 0A2.700 2.700 0 0 0 20 9M5.500 12v8h13v-8M10 20v-4.500h4V20"/></symbol>
+      <symbol id="i-gota" viewBox="0 0 24 24"><path d="M12 3.500S5.500 10.200 5.500 14.500a6.500 6.500 0 0 0 13 0C18.500 10.200 12 3.500 12 3.500zM9 15a3 3 0 0 0 2.500 2.800"/></symbol>
+      <symbol id="i-ventilador" viewBox="0 0 48 48"><circle cx="24" cy="24" r="5"/><path d="M22.300 19.300Q20 11.600 25.700 4.100A20 20 0 0 1 38.900 10.600Q28.900 12 26.500 19.700"/><path d="M22.300 19.300Q20 11.600 25.700 4.100A20 20 0 0 1 38.900 10.600Q28.900 12 26.500 19.700" transform="rotate(72 24 24)"/><path d="M22.300 19.300Q20 11.600 25.700 4.100A20 20 0 0 1 38.900 10.600Q28.900 12 26.500 19.700" transform="rotate(144 24 24)"/><path d="M22.300 19.300Q20 11.600 25.700 4.100A20 20 0 0 1 38.900 10.600Q28.900 12 26.500 19.700" transform="rotate(216 24 24)"/><path d="M22.300 19.300Q20 11.600 25.700 4.100A20 20 0 0 1 38.900 10.600Q28.900 12 26.500 19.700" transform="rotate(288 24 24)"/></symbol>
+
+      <symbol id="i-trofeo" viewBox="0 0 64 64"><path d="M19 8h26v17a13 13 0 0 1-26 0zM19 13h-9v4a9.200 10 0 0 0 9.200 10M45 13h9v4a9.200 10 0 0 1-9.200 10M32 38v8M25 55c0-5.500 2.800-9 7-9s7 3.500 7 9M20 55h24v4H20z"/><path d="M32 14l2.200 4.500 4.900.700-3.500 3.500.800 4.900-4.400-2.300-4.400 2.300.800-4.900-3.500-3.500 4.900-.700z"/></symbol>
+
+      <!-- Dispositivos · 64×64 -->
+      <symbol id="d-iphone" viewBox="0 0 64 64"><rect x="20" y="6" width="24" height="52" rx="6"/><path d="M28.500 11.500h7M20 19h-1.200M20 25h-1.200M44 24h1.200v7H44"/></symbol>
+      <symbol id="d-macbook" viewBox="0 0 64 64"><path d="M12 44V17a3 3 0 0 1 3-3h34a3 3 0 0 1 3 3v27M5 44h54v1.500a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM27 44c0 1.500 1 2.200 2.200 2.200h5.600c1.200 0 2.200-.700 2.200-2.200M29 14v1.800h6V14"/></symbol>
+      <symbol id="d-ps5" viewBox="0 0 64 64"><path d="M22 54V14c0-3.500 2-6 5-6.500v44M42 54V14c0-3.500-2-6-5-6.500v44M27 10h10M27 51.500h10M32 18v22M22 54c-2 1-4 1.500-6 1.500M42 54c2 1 4 1.500 6 1.500"/></symbol>
+      <symbol id="d-ps4" viewBox="0 0 64 64"><path d="M10 26h44l4 5v10l-4 3H10l-4-3V31zM6 34.500h52M14 39.500h8M44 39.500h6M36 26l2 8.500"/></symbol>
+      <symbol id="d-watch" viewBox="0 0 64 64"><rect x="18" y="18" width="28" height="28" rx="8"/><path d="M22 18l2-12h16l2 12M22 46l2 12h16l2-12M46 27h2v5h-2M32 26v7l4.500 3"/></symbol>
+      <symbol id="d-airpods" viewBox="0 0 64 64"><path d="M16 24a10 10 0 0 1 20 0v3a6 6 0 0 1-6 6h-1v14a4 4 0 0 1-8 0V33.500A10 10 0 0 1 16 24zM22 23h4M41 22.500A9.500 9.500 0 0 1 52 32c0 4.500-2.500 8-6 9.200V52a3.500 3.500 0 0 1-7 0V39"/></symbol>
+      <symbol id="d-homepod" viewBox="0 0 64 64"><path d="M14 34c0-10 7.500-16 18-16s18 6 18 16-7.500 15-18 15-18-5-18-15z"/><path d="M21 22.500c2.500 2 6.500 3 11 3s8.500-1 11-3M19 33h.010M25 35h.010M32 36h.010M39 35h.010M45 33h.010M22 41h.010M29 43h.010M35 43h.010M42 41h.010"/></symbol>
+      <symbol id="d-portatil" viewBox="0 0 64 64"><path d="M13 42V16a2 2 0 0 1 2-2h34a2 2 0 0 1 2 2v26zM17 18h30v20H17zM6 42h52l2 6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM26 46h12"/></symbol>
+      <symbol id="d-ipad" viewBox="0 0 64 64"><rect x="9" y="10" width="36" height="46" rx="4"/><path d="M24 14.500h6M53 10v36l-2 6-2-6V10a2 2 0 0 1 4 0zM49 16h4"/></symbol>
+
+      <!-- El sobre de la carta · 620×400. La luz sale del sello, que es el sol de la portada -->
+      <radialGradient id="luz-solapa" gradientUnits="userSpaceOnUse" cx="310" cy="244" r="400"><stop stop-color="#ffb55c"/><stop offset=".14" stop-color="#ff8145"/><stop offset=".3" stop-color="#e83a72"/><stop offset=".54" stop-color="#94298a"/><stop offset=".8" stop-color="#492272"/><stop offset="1" stop-color="#2c1857"/></radialGradient>
+      <radialGradient id="luz-frente" gradientUnits="userSpaceOnUse" cx="310" cy="236" r="400"><stop stop-color="#ff7d48"/><stop offset=".16" stop-color="#c93070"/><stop offset=".4" stop-color="#6b2478"/><stop offset=".72" stop-color="#351a5a"/><stop offset="1" stop-color="#1f1240"/></radialGradient>
+      <radialGradient id="luz-lado" gradientUnits="userSpaceOnUse" cx="310" cy="236" r="400"><stop stop-color="#8e2a68"/><stop offset=".4" stop-color="#471d63"/><stop offset="1" stop-color="#1b103a"/></radialGradient>
+      <linearGradient id="luz-dentro" x2="0" y2="1"><stop stop-color="#1c0f33"/><stop offset="1" stop-color="#120a24"/></linearGradient>
+      <linearGradient id="luz-forro" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="262"><stop stop-color="#3d1c63"/><stop offset="1" stop-color="#a8326f"/></linearGradient>
+      <symbol id="s-dentro" viewBox="0 0 620 400"><rect width="620" height="400" rx="16" fill="url(#luz-dentro)"/></symbol>
+      <symbol id="s-solapa" viewBox="0 0 620 400"><path d="M0 16Q0 0 16 0H604Q620 0 620 16L332 252Q310 270 288 252z" fill="url(#luz-solapa)"/><path d="M1 17L289 251.500Q310 268.500 331 251.500L619 17" fill="none" stroke="#ffe0b8" stroke-opacity=".5" stroke-width="1.500"/></symbol>
+      <symbol id="s-forro" viewBox="0 0 620 400"><path d="M0 16Q0 0 16 0H604Q620 0 620 16L332 252Q310 270 288 252z" fill="url(#luz-forro)"/></symbol>
+      <clipPath id="c-sobre"><rect width="620" height="400" rx="16"/></clipPath>
+      <symbol id="s-bolsillo" viewBox="0 0 620 400"><g clip-path="url(#c-sobre)">
+        <path d="M0 12L302 219Q310 226 302 233L0 410zM620 12L318 219Q310 226 318 233L620 410z" fill="url(#luz-lado)"/>
+        <path d="M-10 402L288 219Q310 206 332 219L630 402z" fill="url(#luz-frente)"/>
+        <path d="M-10 402L288 219Q310 206 332 219L630 402M0 12.500L286 208M620 12.500L334 208" fill="none" stroke="#ffd2a6" stroke-opacity=".3" stroke-width="1.500"/>
+      </g></symbol>
+
+      <!-- Carátulas · 200×200 -->
+      <symbol id="a-sable" viewBox="0 0 200 200">
+        <g transform="rotate(38 100 100)">
+          <rect x="92" y="-6" width="16" height="132" rx="8" fill="currentColor" stroke="none" opacity=".35"/>
+          <rect x="96" y="-2" width="8" height="126" rx="4" fill="#fff" stroke="none"/>
+          <g stroke="#8c86a0" fill="#1b1826"><rect x="90" y="128" width="20" height="62" rx="4"/><path d="M90 138h20M94 150h12M94 156h12M94 162h12M94 168h12M90 178h20"/></g>
+          <circle cx="100" cy="144" r="2.600" fill="#ff1f3d" stroke="none"/>
+        </g>
+      </symbol>
+      <symbol id="a-mascara" viewBox="0 0 200 200">
+        <path d="M100 26c-38 0-54 30-54 68 0 46 24 82 54 82s54-36 54-82c0-38-16-68-54-68z"/>
+        <path d="M62 86l32 12-4 12c-12 2-22-2-27-10zM138 86l-32 12 4 12c12 2 22-2 27-10z" fill="currentColor"/>
+        <path d="M100 118v14M78 146c14 8 30 8 44 0M86 150v8M100 152v9M114 150v8M100 26v26M56 60c12-8 28-12 44-12s32 4 44 12"/>
+      </symbol>
+      <symbol id="a-pizza" viewBox="0 0 200 200">
+        <path d="M100 180L42 62c36-20 80-20 116 0z"/><path d="M34 62c-4-10 2-16 10-19 35-15 77-15 112 0 8 3 14 9 10 19-40-22-92-22-132 0z"/>
+        <path d="M76 86a10 10 0 1 0 .100 0zM118 78a8 8 0 1 0 .100 0zM100 118a11 11 0 1 0 .100 0zM92 148h.100M128 108h.100M78 112h.100"/><path d="M58 94v16M140 98v22"/>
+      </symbol>
+      <symbol id="a-bebida" viewBox="0 0 200 200">
+        <path d="M72 40h56l8 14v104l-8 12H72l-8-12V54zM64 54h72M64 158h72M90 34h20"/>
+        <path d="M100 78s-18 22-18 36a18 18 0 0 0 36 0c0-14-18-36-18-36z"/><path d="M91 116a9 9 0 0 0 8 8.500"/>
+      </symbol>
+      <symbol id="a-ropa" viewBox="0 0 200 200">
+        <path d="M50 52h38l6 12 2 22c8 14 22 22 42 28 14 4 24 12 24 26v8H38V92z"/><path d="M38 148v10a6 6 0 0 0 6 6h112a6 6 0 0 0 6-6v-10"/>
+        <path d="M82 74l16-4M84 86l16-5M92 98l14-8M104 108l12-10M50 52l-4 22c8 4 22 4 38 0M38 122c18-2 30 4 34 26M128 112c-6 8-6 18 0 26"/>
+      </symbol>
+      <symbol id="a-terror" viewBox="0 0 200 200">
+        <rect x="34" y="46" width="132" height="92" rx="12"/><path d="M78 160h44M100 138v22"/>
+        <path d="M66 88c6-8 18-8 24 0-6 7-18 7-24 0zM110 88c6-8 18-8 24 0-6 7-18 7-24 0z" fill="currentColor"/>
+        <path d="M74 114l8-6 8 6 10-6 10 6 8-6 8 6"/>
+      </symbol>
+      <symbol id="a-cine" viewBox="0 0 200 200">
+        <path d="M100 84V22M111 86l20-58M120 92l40-46M116 100h66M120 108l48 36M111 114l26 62M100 116v60M89 114l-22 54M80 108l-44 40M84 100H20M80 92L34 52M89 86L68 34M106 84l8-38M94 84l-7-30M106 116l7 34M93 116l-9 42M115 94l44-16M85 94L38 78M115 106l36 14M85 106l-40 16"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <script src="data/datos.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
